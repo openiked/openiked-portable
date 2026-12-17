@@ -100,6 +100,17 @@ jobs:
       shell: bash
       run: ./test_parser
 
+  radius:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v2
+
+    - name: Load PF_KEY
+      run: sudo modprobe af_key
+
+    - name: Test RADIUS
+      run: regress/radius/run.sh
+
   openbsd:
     runs-on: ubuntu-latest
     steps:
