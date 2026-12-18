@@ -31,7 +31,6 @@ list(APPEND CFLAGS
 	-D_FORTIFY_SOURCE=2
 	-Wall
 	-Wno-pointer-sign
-	-Wno-deprecated-declarations
 	-Wstrict-prototypes
 	-Wmissing-prototypes
 	-Wmissing-declarations
