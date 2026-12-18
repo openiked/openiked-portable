@@ -86,6 +86,8 @@ if (NOT DEFINED CMAKE_INSTALL_SBINDIR)
 	set (CMAKE_INSTALL_SBINDIR ${CMAKE_INSTALL_PREFIX}/sbin)
 endif()
 
+add_compile_definitions(OPENSSL_API_COMPAT=0x10100000L)
+
 check_linker_flag(C "LINKER:-z,now,-z,relro" HAVE_LD_Z)
 
 check_include_files("sys/types.h;net/pfkeyv2.h" HAVE_NET_PFKEY_H)
