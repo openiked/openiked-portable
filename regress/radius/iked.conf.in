@@ -1,0 +1,11 @@
+radius server @NET@.10 secret "testing123"
+radius accounting server @NET@.10 secret "testing123"
+radius dae listen on @NET@.2
+radius dae client @NET@.10 secret "daesecret"
+
+ikev2 "rw" passive esp \
+	from 192.168.77.0/24 to dynamic \
+	local any peer any \
+	srcid vpn.test \
+	eap radius \
+	config address 10.66.0.0/24
