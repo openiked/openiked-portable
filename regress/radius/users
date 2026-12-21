@@ -1,0 +1,3 @@
+alice	Cleartext-Password := "alicepw"
+	Framed-IP-Address = 10.66.0.50,
+	Class = "alice-class"

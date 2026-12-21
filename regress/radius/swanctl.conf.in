@@ -1,0 +1,26 @@
+connections {
+	rw {
+		version = 2
+		remote_addrs = @NET@.2
+		vips = 0.0.0.0
+		local {
+			auth = eap-mschapv2
+			eap_id = alice
+		}
+		remote {
+			auth = pubkey
+			id = vpn.test
+		}
+		children {
+			net {
+				remote_ts = 192.168.77.0/24
+			}
+		}
+	}
+}
+secrets {
+	eap-alice {
+		id = alice
+		secret = @PASS@
+	}
+}

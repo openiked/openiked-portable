@@ -63,6 +63,11 @@ jobs:
       shell: bash
       run: ./test_parser
 
+    - name: Test RADIUS
+      working-directory: ${{github.workspace}}/build/regress/radius
+      shell: bash
+      run: ./test_radius
+
   macos:
     strategy:
       matrix:
@@ -99,6 +104,22 @@ jobs:
       working-directory: ${{github.workspace}}/build/regress/parser
       shell: bash
       run: ./test_parser
+
+    - name: Test RADIUS
+      working-directory: ${{github.workspace}}/build/regress/radius
+      shell: bash
+      run: ./test_radius
+
+  radius:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v2
+
+    - name: Load PF_KEY
+      run: sudo modprobe af_key
+
+    - name: Test RADIUS
+      run: regress/radius/run.sh
 
   openbsd:
     runs-on: ubuntu-latest
