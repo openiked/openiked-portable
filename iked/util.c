@@ -556,6 +556,30 @@ lc_idtype(char *str)
 		*str = tolower((unsigned char)*str);
 }
 
+/*
+ * ikev2_print_id() formats identities as "type/value".  The result is
+ * appended to the pubkey directory, so the value must be a single
+ * filename component.
+ */
+int
+id_filename_ok(const char *idstr)
+{
+	const char	*name;
+
+	if (idstr == NULL)
+		return (0);
+	if ((name = strchr(idstr, '/')) == NULL)
+		return (0);
+	name++;
+	if (*name == '\0')
+		return (0);
+	if (strchr(name, '/') != NULL)
+		return (0);
+	if (strcmp(name, ".") == 0 || strcmp(name, "..") == 0)
+		return (0);
+	return (1);
+}
+
 void
 print_hex(const uint8_t *buf, off_t offset, size_t length)
 {
