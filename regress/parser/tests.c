@@ -5,6 +5,10 @@
  * Placed in the public domain
  */
 
+#include <sys/socket.h>
+#include <sys/time.h>
+#include <sys/uio.h>
+
 #include <event.h>
 
 #include "iked.h"
