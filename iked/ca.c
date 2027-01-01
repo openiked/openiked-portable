@@ -1832,6 +1832,11 @@ ca_validate_pubkey(struct iked *env, struct iked_static_id *id,
 	}
 
 	lc_idtype(idstr);
+	if (!id_filename_ok(idstr)) {
+		log_debug("%s: refusing public key id with path characters",
+		    __func__);
+		goto done;
+	}
 	if (strlcpy(file, IKED_PUBKEY_DIR, sizeof(file)) >= sizeof(file) ||
 	    strlcat(file, idstr, sizeof(file)) >= sizeof(file)) {
 		log_debug("%s: public key id too long %s", __func__, idstr);

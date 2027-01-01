@@ -1274,6 +1274,7 @@ const char *
 const char *
 	 print_map(unsigned int, struct iked_constmap *);
 void	 lc_idtype(char *);
+int	 id_filename_ok(const char *);
 void	 print_hex(const uint8_t *, off_t, size_t);
 void	 print_hexval(const uint8_t *, off_t, size_t);
 void	 print_hexbuf(struct ibuf *);
